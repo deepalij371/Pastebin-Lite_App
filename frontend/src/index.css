@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900;
+    @apply min-h-screen;
+    @apply font-sans;
+    @apply text-gray-100;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Animated gradient background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+        rgba(99, 102, 241, 0.1) 0%,
+        rgba(168, 85, 247, 0.15) 50%,
+        rgba(236, 72, 153, 0.1) 100%);
+    animation: gradientShift 15s ease infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gradientShift {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  /* Floating particles effect */
+  .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(167, 139, 250, 0.5);
+    border-radius: 50%;
+    animation: float 20s infinite ease-in-out;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(-100vh) translateX(100px);
+      opacity: 0;
+    }
+  }
+
+  /* Toast Animations */
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slideInRight {
+    animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}
+
+@layer components {
+
+  /* Enhanced glass card with better shadows and borders */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-2xl;
+    @apply border border-white/10;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    @apply rounded-3xl;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent);
+  }
+
+  /* Premium gradient button with animation */
+  .btn-primary {
+    @apply relative px-8 py-4 font-bold rounded-xl;
+    @apply text-white overflow-hidden;
+    @apply transform transition-all duration-300;
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+
+  .btn-primary:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.7);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Secondary button with glass effect */
+  .btn-secondary {
+    @apply px-6 py-3 font-semibold rounded-xl;
+    @apply bg-white/10 backdrop-blur-sm;
+    @apply border border-white/20;
+    @apply text-white;
+    @apply hover:bg-white/20;
+    @apply transform hover:-translate-y-0.5 transition-all duration-200;
+    @apply shadow-lg hover:shadow-xl;
+  }
+
+  /* Enhanced input field with glow effect */
+  .input-field {
+    @apply w-full px-4 py-4 rounded-xl;
+    @apply bg-white/5 backdrop-blur-sm;
+    @apply border-2 border-white/10;
+    @apply text-white placeholder-gray-400;
+    @apply focus:border-purple-500/50 focus:ring-4 focus:ring-purple-500/20;
+    @apply outline-none;
+    @apply transition-all duration-300;
+  }
+
+  .input-field:focus {
+    @apply bg-white/10;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+  }
+
+  /* Label with gradient text */
+  .label-text {
+    @apply block text-sm font-bold mb-3;
+    background: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animated gradient text for headers */
+  .gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientFlow 3s linear infinite;
+  }
+
+  @keyframes gradientFlow {
+    0% {
+      background-position: 0% center;
+    }
+
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  /* Alert boxes with blur and glow */
+  .alert-success {
+    @apply p-5 rounded-2xl;
+    @apply bg-emerald-500/10 backdrop-blur-sm;
+    @apply border-2 border-emerald-500/30;
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+    animation: slideInDown 0.5s ease-out;
+  }
+
+  .alert-error {
+    @apply p-5 rounded-2xl;
+    @apply bg-red-500/10 backdrop-blur-sm;
+    @apply border-2 border-red-500/30;
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.2);
+    animation: shake 0.5s ease-out;
+  }
+
+  .alert-warning {
+    @apply p-5 rounded-2xl;
+    @apply bg-amber-500/10 backdrop-blur-sm;
+    @apply border-2 border-amber-500/30;
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+  }
+
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shake {
+
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+
+    25% {
+      transform: translateX(-10px);
+    }
+
+    75% {
+      transform: translateX(10px);
+    }
+  }
+
+  /* Code/content box with syntax highlighting vibes */
+  .content-box {
+    @apply rounded-2xl p-6;
+    @apply bg-slate-900/50 backdrop-blur-sm;
+    @apply border border-white/10;
+    @apply font-mono text-sm;
+    box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.3);
+    @apply text-gray-100;
+  }
+
+  /* Metadata badge */
+  .metadata-badge {
+    @apply inline-flex items-center gap-2 px-4 py-3 rounded-xl;
+    @apply bg-white/5 backdrop-blur-sm;
+    @apply border border-white/10;
+    @apply transition-all duration-200;
+    @apply hover:bg-white/10 hover:scale-105;
+  }
+
+  /* Loading spinner with gradient */
+  .spinner {
+    @apply inline-block w-6 h-6 border-4 border-purple-500/30 border-t-purple-500 rounded-full;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Fade in animation for cards */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Pulse animation for emphasis */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+    }
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.container {
+  max-width: 1280px;
+}

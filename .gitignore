@@ -1,0 +1,27 @@
+# Pastebin-Lite
+
+node_modules/
+.env
+.env.local
+
+# Backend
+backend/target/
+backend/.env
+
+# Frontend
+frontend/dist/
+frontend/node_modules/
+frontend/.env
+frontend/.env.local
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
